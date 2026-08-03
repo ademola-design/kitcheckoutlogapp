@@ -83,6 +83,14 @@
   background: var(--color-primary-hover);
 }
 
+.item-card__action--return {
+  background: var(--color-success);
+}
+
+.item-card__action--return:hover {
+  background: #157d59;
+}
+
 .empty-state {
   text-align: center;
   padding: 48px 24px;
