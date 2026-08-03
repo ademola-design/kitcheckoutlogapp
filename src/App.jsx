@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
-import { fetchItems, createItem } from './lib/items'
+import { fetchItems, createItem, checkoutItem } from './lib/items'
 import { AddItemForm } from './components/AddItemForm'
 import { ItemList } from './components/ItemList'
+import { CheckoutModal } from './components/CheckoutModal'
 import './App.css'
 
 function App() {
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [checkoutTarget, setCheckoutTarget] = useState(null)
 
   useEffect(() => {
     loadItems()
@@ -31,6 +33,12 @@ function App() {
     setItems((prev) => [created, ...prev])
   }
 
+  async function handleCheckout(id, details) {
+    const updated = await checkoutItem(id, details)
+    setItems((prev) => prev.map((item) => (item.id === id ? updated : item)))
+    setCheckoutTarget(null)
+  }
+
   return (
     <div className="app-shell">
       <header className="app-header">
@@ -42,7 +50,15 @@ function App() {
 
       {loading && <div className="placeholder-card">Loading items…</div>}
       {error && <div className="placeholder-card">Error: {error}</div>}
-      {!loading && !error && <ItemList items={items} />}
+      {!loading && !error && <ItemList items={items} onCheckoutClick={setCheckoutTarget} />}
+
+      {checkoutTarget && (
+        <CheckoutModal
+          item={checkoutTarget}
+          onClose={() => setCheckoutTarget(null)}
+          onSubmit={handleCheckout}
+        />
+      )}
     </div>
   )
 }

@@ -20,3 +20,22 @@ export async function createItem({ item_name, category, condition_notes }) {
   if (error) throw error
   return data
 }
+
+export async function checkoutItem(id, { borrower_name, return_date, checkout_condition }) {
+  const { data, error } = await supabase
+    .from('items')
+    .update({
+      status: 'checked_out',
+      borrower_name,
+      checkout_date: new Date().toISOString().slice(0, 10),
+      checkout_condition: checkout_condition || null,
+      return_date,
+      return_condition: null,
+    })
+    .eq('id', id)
+    .select()
+    .single()
+
+  if (error) throw error
+  return data
+}

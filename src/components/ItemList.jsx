@@ -1,7 +1,7 @@
 import { StatusBadge } from './StatusBadge'
 import './ItemList.css'
 
-export function ItemList({ items }) {
+export function ItemList({ items, onCheckoutClick }) {
   if (items.length === 0) {
     return <div className="empty-state">No items registered yet. Add your first piece of kit above.</div>
   }
@@ -27,6 +27,11 @@ export function ItemList({ items }) {
                 <span>{item.return_date}</span>
               </div>
             </div>
+          )}
+          {item.status === 'available' && (
+            <button className="item-card__action" onClick={() => onCheckoutClick(item)}>
+              Check out
+            </button>
           )}
         </div>
       ))}
